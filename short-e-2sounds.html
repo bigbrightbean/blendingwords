@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Short Vowel E</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Short Vowel <span class="vowel">E</span></h1>
+
+  <!-- ✅ EDIT WORDS ONLY HERE -->
+  <ul id="wordList" class="word-container">
+    <li>be</li>
+    <li>ce</li>
+    <li>de</li>
+    <li>fe</li>
+    <li>ge</li>
+    <li>he</li>
+    <li>je</li>
+    <li>ke</li>
+    <li>le</li>
+    <li>me</li>
+    <li>ne</li>
+    <li>pe</li>
+    <li>re</li>
+    <li>se</li>
+    <li>te</li>
+    <li>ve</li>
+    <li>we</li>
+    <li>ye</li>
+    <li>ze</li>
+  </ul>
+
+  <a href="index.html" class="back-btn">← Back to Home</a>
+
+  <script>
+    const targetVowel = 'e'; // CHANGE THIS PER PAGE
+    const digraphEndings = ['ll', 'ss', 'ck', 'sh'];
+
+    document.querySelectorAll('#wordList li').forEach(li => {
+      const word = li.textContent.trim().toLowerCase();
+      li.innerHTML = '';
+
+      let i = 0;
+      while (i < word.length) {
+        let matched = false;
+
+        for (const d of digraphEndings) {
+          if (word.slice(i).startsWith(d)) {
+            const span = document.createElement('span');
+            span.textContent = d;
+            span.classList.add('digraph');
+            li.appendChild(span);
+            i += d.length;
+            matched = true;
+            break;
+          }
+        }
+
+        if (!matched) {
+          const letter = word[i];
+          const span = document.createElement('span');
+          span.textContent = letter;
+
+          if (letter === targetVowel) {
+            span.classList.add('vowel');
+          }
+
+          li.appendChild(span);
+          i++;
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

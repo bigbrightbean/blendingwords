@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Short Vowel E</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Short Vowel <span class="vowel">E</span></h1>
+
+  <!-- ✅ EDIT WORDS ONLY HERE -->
+  <ul id="wordList" class="word-container">
+    <li>bend</li>
+    <li>send</li>
+    <li>tend</li>
+    <li>lend</li>
+
+    <li>sent</li>
+    <li>dent</li>
+
+    <li>rest</li>
+    <li>nest</li>
+    <li>best</li>
+    <li>test</li>
+    <li>west</li>
+    <li>vest</li>
+
+    <li>desk</li>
+    <li>held</li>
+    <li>help</li>
+    <li>self</li>
+    <li>left</li>
+    <li>kept</li>
+
+    <li>belt</li>
+    <li>pelt</li>
+    <li>felt</li>
+    <li>melt</li>
+
+    <li>fled</li>
+    <li>bled</li>
+    <li>step</li>
+    <li>stem</li>
+    <li>fret</li>
+
+    <li>flesh</li>
+    <li>blend</li>
+
+    <li>press</li>
+    <li>dress</li>
+    <li>trend</li>
+    
+    <li>spent</li>
+    <li>chest</li>
+  </ul>
+
+  <a href="index.html" class="back-btn">← Back to Home</a>
+
+  <script>
+    const targetVowel = 'e'; // CHANGE THIS PER PAGE
+    const digraphEndings = ['ll','ff','ss','sh','ch','ck','ng','th'];
+
+    document.querySelectorAll('#wordList li').forEach(li => {
+      const word = li.textContent.trim().toLowerCase();
+      li.innerHTML = '';
+
+      let i = 0;
+      while (i < word.length) {
+        let matched = false;
+
+        for (const d of digraphEndings) {
+          if (word.slice(i).startsWith(d)) {
+            const span = document.createElement('span');
+            span.textContent = d;
+            span.classList.add('digraph');
+            li.appendChild(span);
+            i += d.length;
+            matched = true;
+            break;
+          }
+        }
+
+        // handle normal letters
+        if (!matched) {
+          const letter = word[i];
+          const span = document.createElement('span');
+          span.textContent = letter;
+
+          if (letter === targetVowel) {
+            span.classList.add('vowel');
+          }
+
+          li.appendChild(span);
+          i++;
+        }
+      }
+
+      /* 🔸 NEW PART: make the word box clickable */
+      li.addEventListener('click', () => {
+        li.classList.toggle('selected');
+
+        // 🔸 trigger shake animation
+        li.classList.remove('shake'); // reset if already shaking
+        void li.offsetWidth;          // force reflow
+        li.classList.add('shake');
+      });
+
+    });
+  </script>
+
+</body>
+</html>

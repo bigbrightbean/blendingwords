@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Short Vowel U</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Short Vowel <span class="vowel">U</span></h1>
+
+  <!-- ✅ EDIT WORDS ONLY HERE -->
+  <ul id="wordList" class="word-container">
+    <li>bug</li>
+    <li>hug</li>
+    <li>jug</li>
+    <li>mug</li>
+    <li>rug</li>
+
+    <li>bun</li>
+    <li>fun</li>
+    <li>gun</li>
+    <li>run</li>
+    <li>sun</li>
+
+    <li>but</li>
+    <li>cut</li>
+    <li>hut</li>
+    <li>nut</li>
+    <li>rut</li>
+
+    <li>cup</li>
+    <li>pup</li>
+
+    <li>cub</li>
+    <li>rub</li>
+    <li>tub</li>
+
+    <li>duck</li>
+    <li>luck</li>
+    <li>muck</li>
+    <li>tuck</li>
+    
+    <li>rush</li>
+    <li>shut</li>
+
+    <li>lung</li>
+    <li>dung</li>
+  </ul>
+
+  <a href="index.html" class="back-btn">← Back to Home</a>
+
+  <script>
+    const targetVowel = 'u'; // CHANGE THIS PER PAGE
+    const digraphEndings = ['ll','ff','ss','sh','ch','ck','ng','th'];
+
+    document.querySelectorAll('#wordList li').forEach(li => {
+      const word = li.textContent.trim().toLowerCase();
+      li.innerHTML = '';
+
+      let i = 0;
+      while (i < word.length) {
+        let matched = false;
+
+        for (const d of digraphEndings) {
+          if (word.slice(i).startsWith(d)) {
+            const span = document.createElement('span');
+            span.textContent = d;
+            span.classList.add('digraph');
+            li.appendChild(span);
+            i += d.length;
+            matched = true;
+            break;
+          }
+        }
+
+        // handle normal letters
+        if (!matched) {
+          const letter = word[i];
+          const span = document.createElement('span');
+          span.textContent = letter;
+
+          if (letter === targetVowel) {
+            span.classList.add('vowel');
+          }
+
+          li.appendChild(span);
+          i++;
+        }
+      }
+
+      /* 🔸 NEW PART: make the word box clickable */
+      li.addEventListener('click', () => {
+        li.classList.toggle('selected');
+
+        // 🔸 trigger shake animation
+        li.classList.remove('shake'); // reset if already shaking
+        void li.offsetWidth;          // force reflow
+        li.classList.add('shake');
+      });
+
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Short Vowel A</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Short Vowel <span class="vowel">A</span></h1>
+
+  <!-- ✅ EDIT WORDS ONLY HERE -->
+  <ul id="wordList" class="word-container">
+    <li>cat</li>
+    <li>bat</li>
+    <li>rat</li>
+    <li>hat</li>
+    <li>mat</li>
+    <li>fat</li>
+    <li>pat</li>
+    <li>sat</li>
+
+    <li>can</li>
+    <li>fan</li>
+    <li>man</li>
+    <li>pan</li>
+    <li>ran</li>
+    <li>tan</li>
+    <li>van</li>
+
+    <li>jam</li>
+    <li>ham</li>
+    <li>ram</li>
+    <li>dam</li>
+
+    <li>map</li>
+    <li>cap</li>
+    <li>tap</li>
+    <li>lap</li>
+    <li>nap</li>
+    <li>gap</li>
+    <li>sap</li>
+    <li>zap</li>
+
+    <li>bag</li>
+    <li>rag</li>
+    <li>tag</li>
+    <li>wag</li>
+    <li>lag</li>
+
+    <li>cab</li>
+    <li>lab</li>
+    <li>jab</li>
+    <li>dab</li>
+
+    <li>bad</li>
+    <li>mad</li>
+    <li>sad</li>
+    <li>had</li>
+    <li>pad</li>
+    <li>dad</li>
+
+    <li>gas</li>
+    <li>has</li>
+
+    <li>fax</li>
+    <li>tax</li>
+    <li>wax</li>
+
+    <li>yak</li>
+
+    <li>lack</li>
+    <li>back</li>
+    <li>pack</li>
+
+    <li>that</li>
+    <li>chat</li>
+    <li>rash</li>
+  </ul>
+
+  <a href="index.html" class="back-btn">← Back to Home</a>
+
+  <script>
+    const targetVowel = 'a'; // change per page: a e i o u
+    const digraphEndings = ['ll','ff','ss','sh','ch','ck','ng','th'];
+
+    document.querySelectorAll('#wordList li').forEach(li => {
+      const word = li.textContent.trim().toLowerCase();
+      li.innerHTML = '';
+
+      let i = 0;
+      while (i < word.length) {
+        let matched = false;
+
+        // handle digraphs
+        for (const d of digraphEndings) {
+          if (word.slice(i).startsWith(d)) {
+            const span = document.createElement('span');
+            span.textContent = d;
+            span.classList.add('digraph');
+            if (d === 'ng') span.classList.add('ng');
+            li.appendChild(span);
+            i += d.length;
+            matched = true;
+            break;
+          }
+        }
+
+        // handle normal letters
+        if (!matched) {
+          const letter = word[i];
+          const span = document.createElement('span');
+          span.textContent = letter;
+
+          if (letter === targetVowel) {
+            span.classList.add('vowel');
+          }
+
+          li.appendChild(span);
+          i++;
+        }
+      }
+
+      /* 🔸 NEW PART: make the word box clickable */
+      li.addEventListener('click', () => {
+        li.classList.toggle('selected');
+
+        // 🔸 trigger shake animation
+        li.classList.remove('shake'); // reset if already shaking
+        void li.offsetWidth;          // force reflow
+        li.classList.add('shake');
+      });
+
+    });
+  </script>
+
+</body>
+</html>

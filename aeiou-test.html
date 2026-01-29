@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Short Vowel Test CVC</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .controls {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    table {
+      margin: 0 auto 60px;
+      border-collapse: separate;
+      border-spacing: 24px;
+    }
+
+    th {
+      font-size: 40px;
+      font-weight: bold;
+      color: red;
+      text-align: center;
+    }
+
+    td {
+      padding: 0;
+    }
+
+    /* Same visual style as lesson word boxes */
+    .test-box {
+      background: white;
+      padding: 30px 20px 40px;
+      border-radius: 14px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+      font-size: 64px;
+      font-weight: bold;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Hide word source lists */
+    #word-source {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Short Vowel Test CVC</h1>
+
+<div class="controls">
+  <button onclick="generate()">Generate</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>a</th>
+      <th>e</th>
+      <th>i</th>
+      <th>o</th>
+      <th>u</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<!-- ================= WORD SOURCES (EDIT ONLY THESE) ================= -->
+
+<div id="word-source">
+
+  <ul id="list-a" class="word-container">
+    <li>cat</li>
+    <li>bat</li>
+    <li>rat</li>
+    <li>hat</li>
+    <li>mat</li>
+    <li>fat</li>
+    <li>pat</li>
+    <li>sat</li>
+
+    <li>can</li>
+    <li>fan</li>
+    <li>man</li>
+    <li>pan</li>
+    <li>ran</li>
+    <li>tan</li>
+    <li>van</li>
+
+    <li>jam</li>
+    <li>ham</li>
+    <li>ram</li>
+    <li>dam</li>
+
+    <li>map</li>
+    <li>cap</li>
+    <li>tap</li>
+    <li>lap</li>
+    <li>nap</li>
+    <li>gap</li>
+    <li>sap</li>
+    <li>zap</li>
+
+    <li>bag</li>
+    <li>rag</li>
+    <li>tag</li>
+    <li>wag</li>
+    <li>lag</li>
+
+    <li>cab</li>
+    <li>lab</li>
+    <li>jab</li>
+    <li>dab</li>
+
+    <li>bad</li>
+    <li>mad</li>
+    <li>sad</li>
+    <li>had</li>
+    <li>pad</li>
+    <li>dad</li>
+
+    <li>gas</li>
+    <li>has</li>
+
+    <li>fax</li>
+    <li>tax</li>
+    <li>wax</li>
+
+    <li>yak</li>
+
+    <li>lack</li>
+    <li>back</li>
+    <li>pack</li>
+
+    <li>that</li>
+    <li>chat</li>
+    <li>rash</li>
+  </ul>
+
+  <ul id="list-e" class="word-container">
+    <li>bet</li>
+    <li>jet</li>
+    <li>let</li>
+    <li>met</li>
+    <li>pet</li>
+    <li>set</li>
+    <li>vet</li>
+    <li>wet</li>
+
+    <li>hen</li>
+    <li>men</li>
+    <li>pen</li>
+    <li>ten</li>
+    <li>den</li>
+    <li>Ken</li>
+
+    <li>bed</li>
+    <li>fed</li>
+    <li>led</li>
+    <li>red</li>
+    <li>wed</li>
+
+    <li>beg</li>
+    <li>leg</li>
+    <li>peg</li>
+
+    <li>bell</li>
+    <li>fell</li>
+    <li>sell</li>
+    <li>tell</li>
+    <li>well</li>
+
+    <li>peck</li>
+    <li>deck</li>
+
+    <li>shed</li>
+  </ul>
+
+  <ul id="list-i" class="word-container">
+    <li>big</li>
+    <li>dig</li>
+    <li>fig</li>
+    <li>pig</li>
+    <li>rig</li>
+    <li>wig</li>
+
+    <li>bit</li>
+    <li>fit</li>
+    <li>hit</li>
+    <li>kit</li>
+    <li>lit</li>
+    <li>pit</li>
+    <li>sit</li>
+
+    <li>bin</li>
+    <li>fin</li>
+    <li>pin</li>
+    <li>tin</li>
+    <li>win</li>
+
+    <li>dip</li>
+    <li>hip</li>
+    <li>lip</li>
+    <li>rip</li>
+    <li>sip</li>
+    <li>tip</li>
+
+    <li>bid</li>
+    <li>did</li>
+    <li>hid</li>
+    <li>lid</li>
+    <li>rid</li>
+
+    <li>lick</li>
+    <li>pick</li>
+    <li>sick</li>
+    <li>chick</li>
+    
+    <li>fish</li>
+    <li>dish</li>
+    <li>wish</li>
+    <li>ship</li>
+
+    <li>bill</li>
+    <li>fill</li>
+    <li>hill</li>
+    <li>mill</li>
+    <li>pill</li>
+
+    <li>sing</li>
+    <li>chin</li>
+
+    <li>with</li>
+    <li>this</li>
+    <li>thin</li>
+  </ul>
+
+  <ul id="list-o" class="word-container">
+    <li>dog</li>
+    <li>hog</li>
+    <li>log</li>
+    <li>fog</li>
+    <li>jog</li>
+
+    <li>cot</li>
+    <li>dot</li>
+    <li>hot</li>
+    <li>lot</li>
+    <li>not</li>
+    <li>pot</li>
+    <li>rot</li>
+
+    <li>cop</li>
+    <li>hop</li>
+    <li>mop</li>
+    <li>pop</li>
+    <li>top</li>
+
+    <li>box</li>
+    <li>fox</li>
+
+    <li>con</li>
+    <li>ton</li>
+
+    <li>rock</li>
+    <li>sock</li>
+    <li>dock</li>
+    <li>lock</li>
+
+    <li>boss</li>
+    <li>loss</li>
+    <li>moss</li>
+    <li>toss</li>
+    
+    <li>song</li>
+    <li>long</li>
+
+    <li>shop</li>
+  </ul>
+
+  <ul id="list-u" class="word-container">
+    <li>bug</li>
+    <li>hug</li>
+    <li>jug</li>
+    <li>mug</li>
+    <li>rug</li>
+
+    <li>bun</li>
+    <li>fun</li>
+    <li>gun</li>
+    <li>run</li>
+    <li>sun</li>
+
+    <li>but</li>
+    <li>cut</li>
+    <li>hut</li>
+    <li>nut</li>
+    <li>rut</li>
+
+    <li>cup</li>
+    <li>pup</li>
+
+    <li>cub</li>
+    <li>rub</li>
+    <li>tub</li>
+
+    <li>duck</li>
+    <li>luck</li>
+    <li>muck</li>
+    <li>tuck</li>
+    
+    <li>rush</li>
+    <li>shut</li>
+
+    <li>lung</li>
+    <li>dung</li>
+  </ul>
+
+</div>
+
+<a href="index.html" class="back-btn">← Back to Home</a>
+
+<!-- ================= LOGIC ================= -->
+
+<script>
+  const digraphEndings = ['ll','ff','ss','sh','ch','ck','ng','th'];
+
+  function getWords(id) {
+    return Array.from(
+      document.querySelectorAll(`#${id} li`)
+    ).map(li => li.textContent.trim().toLowerCase());
+  }
+
+  function pick(arr, n) {
+    return [...arr].sort(() => Math.random() - 0.5).slice(0, n);
+  }
+
+  function renderWord(container, word, targetVowel) {
+    let i = 0;
+
+    while (i < word.length) {
+      let matched = false;
+
+      // digraphs
+      for (const d of digraphEndings) {
+        if (word.slice(i).startsWith(d)) {
+          const span = document.createElement('span');
+          span.textContent = d;
+          span.classList.add('digraph');
+          if (d === 'ng') span.classList.add('ng');
+          container.appendChild(span);
+          i += d.length;
+          matched = true;
+          break;
+        }
+      }
+
+      // single letters
+      if (!matched) {
+        const letter = word[i];
+        const span = document.createElement('span');
+        span.textContent = letter;
+
+        if (letter === targetVowel) {
+          span.classList.add('vowel');
+        }
+
+        container.appendChild(span);
+        i++;
+      }
+    }
+  }
+
+  function generate() {
+    const data = {
+      a: pick(getWords('list-a'), 6),
+      e: pick(getWords('list-e'), 6),
+      i: pick(getWords('list-i'), 6),
+      o: pick(getWords('list-o'), 6),
+      u: pick(getWords('list-u'), 6)
+    };
+
+    const tbody = document.getElementById('tableBody');
+    tbody.innerHTML = '';
+
+    for (let r = 0; r < 6; r++) {
+      const tr = document.createElement('tr');
+
+      ['a','e','i','o','u'].forEach(vowel => {
+        const td = document.createElement('td');
+        const box = document.createElement('div');
+        box.className = 'test-box';
+
+        renderWord(box, data[vowel][r], vowel);
+
+        // ✅ CLICK TO TOGGLE YELLOW
+        box.addEventListener('click', () => {
+          box.classList.toggle('selected');
+
+          // trigger shake
+          box.classList.remove('shake'); // reset if already shaking
+          void box.offsetWidth;          // force reflow
+          box.classList.add('shake');
+        });
+
+        td.appendChild(box);
+        tr.appendChild(td);
+      });
+
+      tbody.appendChild(tr);
+    }
+  }
+
+  // auto-generate on load
+  generate();
+</script>
+
+</body>
+</html>

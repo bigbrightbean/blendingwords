@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Short Vowel O</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Short Vowel <span class="vowel">O</span></h1>
+
+  <!-- ✅ EDIT WORDS ONLY HERE -->
+  <ul id="wordList" class="word-container">
+    <li>bond</li>
+    <li>fond</li>
+    <li>pond</li>
+    <li>monk</li>
+
+    <li>cost</li>
+    <li>lost</li>
+    <li>frost</li>
+
+    <li>soft</li>
+    <li>pots</li>
+    <li>bolt</li>
+    <li>font</li>
+
+    <li>frog</li>
+    <li>from</li>
+    <li>drop</li>
+    <li>crop</li>
+    <li>prop</li>
+
+    <li>stop</li>
+    <li>spot</li>
+
+    <li>clog</li>
+    <li>clot</li>
+    <li>blot</li>
+
+    <li>front</li>
+    <li>block</li>
+    <li>clock</li>
+  </ul>
+
+  <a href="index.html" class="back-btn">← Back to Home</a>
+
+  <script>
+    const targetVowel = 'o'; // CHANGE THIS PER PAGE
+    const digraphEndings = ['ll','ff','ss','sh','ch','ck','ng','th'];
+
+    document.querySelectorAll('#wordList li').forEach(li => {
+      const word = li.textContent.trim().toLowerCase();
+      li.innerHTML = '';
+
+      let i = 0;
+      while (i < word.length) {
+        let matched = false;
+
+        for (const d of digraphEndings) {
+          if (word.slice(i).startsWith(d)) {
+            const span = document.createElement('span');
+            span.textContent = d;
+            span.classList.add('digraph');
+            li.appendChild(span);
+            i += d.length;
+            matched = true;
+            break;
+          }
+        }
+
+        // handle normal letters
+        if (!matched) {
+          const letter = word[i];
+          const span = document.createElement('span');
+          span.textContent = letter;
+
+          if (letter === targetVowel) {
+            span.classList.add('vowel');
+          }
+
+          li.appendChild(span);
+          i++;
+        }
+      }
+
+      /* 🔸 NEW PART: make the word box clickable */
+      li.addEventListener('click', () => {
+        li.classList.toggle('selected');
+
+        // 🔸 trigger shake animation
+        li.classList.remove('shake'); // reset if already shaking
+        void li.offsetWidth;          // force reflow
+        li.classList.add('shake');
+      });
+
+    });
+  </script>
+
+</body>
+</html>

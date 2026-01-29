@@ -1,0 +1,208 @@
+body {
+  font-family: "Arial Rounded MT Bold", Arial, sans-serif;
+  background-color: #f9f9f9;
+  text-align: center;
+  margin: 0;
+  padding: 40px;
+}
+
+h1 {
+  font-size: 56px;
+  margin-bottom: 40px;
+  font-weight: bold;
+}
+
+.word-container {
+  list-style: none;
+  padding: 0;
+  max-width: 520px;
+  margin: 0 auto 50px;
+}
+
+.word-container li {
+  font-size: 94px;
+  font-weight: bold;
+  letter-spacing: 0.10em;
+  background: white;
+  padding: 30px 0;
+  margin-bottom: 28px;
+  border-radius: 14px;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+/* individual letters */
+.word-container li span {
+  position: relative;
+  display: inline-block;
+  margin: 0 0.05em;
+}
+
+/* dot under each letter */
+.word-container li span::after {
+  content: "•";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -0.8em;
+  font-size: 0.5em;
+  color: #111;
+}
+
+/* short vowel highlight */
+.word-container li span.vowel {
+  color: red !important;
+}
+
+/* back button */
+.back-btn {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #333;
+  font-weight: bold;
+}
+
+
+
+
+
+
+
+
+/* digraph endings like ll, ss, ck, sh */
+.digraph {
+  position: relative;
+  display: inline-block;
+  text-decoration: underline;
+}
+
+/* ONE dot under the whole digraph */
+.digraph::after {
+  content: "•";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -0.8em;
+  font-size: 0.5em;
+  color: #111;
+}
+
+
+
+
+
+
+
+
+
+/* ================= TEST PAGE SUPPORT ================= */
+
+/* individual letters inside test boxes */
+.test-box span {
+  position: relative;
+  display: inline-block;
+  margin: 0 0.05em;
+}
+
+/* dot under each letter (same as lesson pages) */
+.test-box span::after {
+  content: "•";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -0.8em;
+  font-size: 0.5em;
+  color: #111;
+}
+
+/* short vowel highlight */
+.test-box span.vowel {
+  color: red !important;
+}
+
+/* digraphs: ll ff ss sh ch th ck ng */
+.test-box .digraph {
+  position: relative;
+  display: inline-block;
+  text-decoration: underline;
+}
+
+/* ONE dot under digraph */
+.test-box .digraph::after {
+  content: "•";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -0.8em;
+  font-size: 0.5em;
+  color: #111;
+}
+
+/* ng special light grey */
+.test-box .digraph.ng {
+  color: #aaa;
+}
+
+
+
+
+
+
+
+
+
+
+/* make word boxes clickable */
+.word-container li {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* selected (tapped) state */
+.word-container li.selected {
+  background-color: #ffe066; /* soft yellow */
+}
+
+
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-4px); }
+  40%  { transform: translateX(4px); }
+  60%  { transform: translateX(-3px); }
+  80%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+.word-container li.shake {
+  animation: shake 0.35s cubic-bezier(.36,.07,.19,.97);
+}
+
+
+
+
+
+
+.test-box {
+  cursor: pointer;
+}
+
+.test-box.selected {
+  background-color: #ffe066;
+}
+
+
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-4px); }
+  40%  { transform: translateX(4px); }
+  60%  { transform: translateX(-3px); }
+  80%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+/* when box is pressed */
+.test-box.shake {
+  animation: shake 0.35s cubic-bezier(.36,.07,.19,.97);
+}
